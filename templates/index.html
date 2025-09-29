@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meme Oluşturucu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="header">
+  <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="logo" width="50" height="50">
+  <ul class="main-list">
+      <li class="list__item"><a href="#">Ana Sayfa</a></li>
+      <li class="list__item"><a href="#">Koleksiyon</a></li>
+      <li class="list__item"><a href="#">Geri bildirim</a></li>
+  </ul>
+</header>
+
+<main>
+  <div class="form-block">
+    <h1>Meminizi oluşturun!</h1>
+    <form method="POST" action="{{ url_for('index') }}">
+      <ul class="form-list">
+        <li class="form-list_item">
+          <label for="image-selector">Bir mem seçin</label>
+          <select name="image-selector" id="image-selector">
+            <option value="logo.svg" {% if selected_image == 'logo.svg' %}selected{% endif %}>Bir mem seçin</option>
+            <option value="meme_1.jpg" {% if selected_image == 'meme_1.jpg' %}selected{% endif %}>Afet kız</option>
+            <option value="meme_2.jpg" {% if selected_image == 'meme_2.jpg' %}selected{% endif %}>İki düğme</option>
+            <option value="meme_11.jpg" {% if selected_image == 'meme_11.jpg' %}selected{% endif %}>İki düğme Basıldı</option>
+            <option value="meme_3.jpg" {% if selected_image == 'meme_3.jpg' %}selected{% endif %}>Left exit 12 off ramp</option>
+            <option value="meme_4.jpg" {% if selected_image == 'meme_4.jpg' %}selected{% endif %}>Drake Evet Hayır</option>
+            <option value="meme_5.jpg" {% if selected_image == 'meme_5.jpg' %}selected{% endif %}>.. ya da 25 kart çek</option>
+            <option value="meme_6.jpg" {% if selected_image == 'meme_6.jpg' %}selected{% endif %}>Takas teklifi</option>
+            <option value="meme_7.jpg" {% if selected_image == 'meme_7.jpg' %}selected{% endif %}>Winnie Pooh</option>
+            <option value="meme_8.jpg" {% if selected_image == 'meme_8.jpg' %}selected{% endif %}>Doge Güçlü Üzgün</option>
+            <option value="meme_9.jpg" {% if selected_image == 'meme_9.jpg' %}selected{% endif %}>Maymun Kuklası</option>
+            <option value="meme_10.jpg" {% if selected_image == 'meme_10.jpg' %}selected{% endif %}>Sakin Panik</option>
+          </select>
+        </li>
+
+        <li class="form-list_item">
+          <label for="textTop">İlk metni buraya girin</label>
+          <input class="input_text" type="text" placeholder="Top text" name="textTop" value="{{ text_top }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="textBottom">İkinci metni buraya girin</label>
+          <input class="input_text" type="text" placeholder="Bottom text" name="textBottom" value="{{ text_bottom }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="color-selector">Metin rengini ayarla</label>
+          <select name="color-selector" id="color-selector">
+            <option value="white" {% if selected_color == 'white' %}selected{% endif %}>Beyaz</option>
+            <option value="black" {% if selected_color == 'black' %}selected{% endif %}>Siyah</option>
+            <option value="gray" {% if selected_color == 'gray' %}selected{% endif %}>Gri</option>
+            <option value="yellow" {% if selected_color == 'yellow' %}selected{% endif %}>Sarı</option>
+            <option value="red" {% if selected_color == 'red' %}selected{% endif %}>Kırmızı</option>
+            <option value="green" {% if selected_color == 'green' %}selected{% endif %}>Yeşil</option>
+            <option value="blue" {% if selected_color == 'blue' %}selected{% endif %}>Mavi</option>
+            <option value="purple" {% if selected_color == 'purple' %}selected{% endif %}>Mor</option>
+          </select>
+        </li>
+
+        <li class="form-list_item">
+          <label for="textTop_x">İlk metnin X ekseninde konumu</label>
+          <input class="input_text" type="number" step="1" min="0" name="textTop_x" value="{{ text_top_x }}">
+        </li>
+        <li class="form-list_item">
+          <label for="textTop_y">İlk metnin Y ekseninde konumu</label>
+          <input class="input_text" type="number" step="1" min="0" name="textTop_y" value="{{ text_top_y }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="textBottom_x">İkinci metnin X ekseninde konumu</label>
+          <input class="input_text" type="number" step="1" min="0" name="textBottom_x" value="{{ text_bottom_x }}">
+        </li>
+        <li class="form-list_item">
+          <label for="textBottom_y">İkinci metnin Y ekseninde konumu</label>
+          <input class="input_text" type="number" step="1" min="0" name="textBottom_y" value="{{ text_bottom_y }}">
+        </li>
+        <li class="form-list_item">
+          <label for="textTop_size">İlk metin font boyutu (px)</label>
+          <input class="input_text" type="number" step="1" min="10" max="100" name="textTop_size" value="{{ text_top_size }}">
+        </li>
+
+        <li class="form-list_item">
+          <label for="textBottom_size">İkinci metin font boyutu (px)</label>
+          <input class="input_text" type="number" step="1" min="10" max="100" name="textBottom_size" value="{{ text_bottom_size }}">
+        </li>
+
+        <button type="submit">Meme oluşturucu</button>
+      </ul>
+    </form>
+  </div>
+
+  <div class="meme-block" id="memeBlock">
+    <img class="meme" src="{{ url_for('serve_images', path=selected_image) }}" alt="{{ selected_image }}">
+
+      <p class="text_top" style="color: {{ selected_color }}; top: {{ text_top_y }}px; left: {{ text_top_x }}px; font-size: {{ text_top_size }}px;">
+        {{ text_top }}
+      </p>
+
+      <p class="text_bottom" style="color: {{ selected_color }}; top: {{ text_bottom_y }}px; left: {{ text_bottom_x }}px; font-size: {{ text_bottom_size }}px;">
+        {{ text_bottom }}
+      </p>
+
+  </div>
+</main>
+
+<footer></footer>
+</body>
+</html>
